@@ -24,7 +24,7 @@ wheels/
 
 # Snowflake / dbt connection credentials
 **/profiles.yml
-AWS_DBT_SNOW/.user.yml
+
 # dbt user-specific configuration
 **/.user.yml
 
@@ -77,68 +77,8 @@ Thumbs.db
 
 
 # =========================
-# dbt credentials & configs
+# Personal notes
 # =========================
 
-# Snowflake / dbt connection credentials
-**/profiles.yml
-
-# dbt user-specific configuration
-**/.user.yml
-
-# Environment variables (secrets)
-.env
-*.env
-
-# All YAML files
-*.yml
-
-
-# =========================
-# dbt generated files
-# =========================
-
-# Compiled SQL
-target/
-
-# dbt generated documentation
-dbt_packages/
-docs/
-
-# dbt logs
-logs/
-*.log
-
-
-# =========================
-# Python files (if using dbt with Python)
-# =========================
-
-__pycache__/
-*.py[cod]
-*.egg-info/
-
-
-# =========================
-# IDE settings
-# =========================
-
-.vscode/
-.idea/
-
-
-# =========================
-# OS files
-# =========================
-
-.DS_Store
-Thumbs.db
-
-
-# =========================
-# Temporary files
-# =========================
-
-*.tmp
-*.bak
-*.swp
+/my_concepts.txt
+/commnds_to_run
