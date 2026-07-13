@@ -1,14 +1,17 @@
-
-select * from {{ source('staging', 'listings') }}
-{% if is_incremental() %}
-
-  -- this filter will only be applied on an incremental run
-  -- (uses >= to include records whose timestamp occurred since the last run of this model)
-  -- (If event_time is NULL or the table is truncated, the condition will always be true and load all records)
-where event_time >= (select coalesce(max(event_time),'1900-01-01') from {{ this }} )
-
-{% endif %}{{
+{{
     config(
         materialized='incremental'
     )
 }}
+
+SELECT *
+FROM {{ source('staging', 'listings') }}
+
+{% if is_incremental() %}
+
+WHERE CREATED_AT >= (
+    SELECT COALESCE(MAX(CREATED_AT), '1900-01-01')
+    FROM {{ this }}
+)
+
+{% endif %}
