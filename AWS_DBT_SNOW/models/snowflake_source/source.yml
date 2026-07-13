@@ -1,12 +1,12 @@
 # where does my raw data come from
 # materialized means 
 sources:
-  - name: Staging
+  - name: staging
     database: AIRBNB  
-    schema: Staging 
+    schema: staging 
     tables:
       - name: listings
       - name: bookings
-      - name: host
+      - name: hosts
 
   
