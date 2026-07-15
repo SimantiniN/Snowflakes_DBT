@@ -7,13 +7,14 @@
         HOST_ID,
 
         BOOKING_AMOUNT,
+        NIGHTS_BOOKED,
         CLEANING_FEE,
         SERVICE_FEE,
         HOST_REVENUE,
         PLATFORM_REVENUE,
         TOTAL_AMOUNT,
 
-        NIGHTS_BOOKED,
+       
 
         PRICE_PER_NIGHT,
         ACCOMMODATES,
