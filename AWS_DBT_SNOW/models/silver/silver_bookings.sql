@@ -1,8 +1,30 @@
-
 {{ config(
     materialized='incremental',
     unique_key='BOOKING_ID'
 ) }}
+
+WITH avoid_duplicate_Bookings AS (
+
+    SELECT
+        BOOKING_ID,
+        LISTING_ID,
+        BOOKING_DATE,
+        NIGHTS_BOOKED,
+
+        BOOKING_AMOUNT,
+        CLEANING_FEE,
+        SERVICE_FEE,
+        BOOKING_STATUS,
+        CREATED_AT,
+
+        ROW_NUMBER() OVER (
+            PARTITION BY BOOKING_ID
+            ORDER BY CREATED_AT DESC
+        ) AS row_num
+
+    FROM {{ ref('bronze_bookings') }}
+
+)
 
 SELECT
     BOOKING_ID,
@@ -32,15 +54,15 @@ SELECT
     BOOKING_STATUS,
     CREATED_AT
 
-FROM {{ ref('bronze_bookings') }}
+FROM avoid_duplicate_Bookings
+
+WHERE row_num = 1
 
 {% if is_incremental() %}
 
-WHERE CREATED_AT > (
+AND CREATED_AT > (
     SELECT MAX(CREATED_AT)
     FROM {{ this }}
 )
 
 {% endif %}
-
-

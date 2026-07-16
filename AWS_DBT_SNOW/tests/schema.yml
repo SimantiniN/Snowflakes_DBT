@@ -1,0 +1,16 @@
+version: 2
+
+tests:
+  - name: check_duplicate_booking
+    description: >
+      Validates that BOOKING_ID remains unique in the Silver bookings layer.
+      This test identifies duplicate booking records created during transformation.
+
+
+  - name: check_negative_revenue
+    description: >
+      Validates that booking revenue values are not negative in the fact table.
+
+  - name: check_invalid_status
+    description: >
+      Ensures booking status values follow the expected business rules.
